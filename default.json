@@ -59,6 +59,23 @@
       "labels": ["major-update"]
     },
     {
+      "description": "A new Node major arrives as one PR for the mise.toml pin and the node image, because the shared workflow lint fails while they differ. Minor runtime updates need no such rule: they already share the non-major group.",
+      "matchManagers": ["mise", "dockerfile"],
+      "matchDepNames": ["node", "docker.io/library/node"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "node runtime",
+      "groupSlug": "node-runtime"
+    },
+    {
+      "description": "A new Python minor (3.15 to 3.16) gets its own PR. The aged Python base image changes version through its digest, which cannot be grouped with the .python-version pin, so the pin fails the workflow lint until the image matches. On its own it does not hold back the non-major group.",
+      "matchManagers": ["pyenv", "dockerfile"],
+      "matchDepNames": ["python", "docker.io/library/python"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "python runtime",
+      "groupSlug": "python-runtime",
+      "automerge": false
+    },
+    {
       "description": "Pinning freezes the version already in use and brings in no new code. A pin has no release date, so without this the pin PR would wait forever.",
       "matchUpdateTypes": ["pin", "pinDigest"],
       "minimumReleaseAge": null
