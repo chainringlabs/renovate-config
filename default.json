@@ -59,6 +59,16 @@
       "labels": ["major-update"]
     },
     {
+      "description": "Cargo treats a minor bump of a 0.x crate (0.43 to 0.44) as breaking, but Renovate labels it minor, so it would join the non-major group, block that group's PR when it fails to compile, and automerge when it happens to compile. Give each one a PR of its own that needs review, like a major.",
+      "matchDatasources": ["crate"],
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "/^0\\./",
+      "groupName": null,
+      "groupSlug": null,
+      "automerge": false,
+      "labels": ["major-update"]
+    },
+    {
       "description": "A new Node major arrives as one PR for the mise.toml pin and the node image, because the shared workflow lint fails while they differ. Minor runtime updates need no such rule: they already share the non-major group.",
       "matchManagers": ["mise", "dockerfile"],
       "matchDepNames": ["node", "docker.io/library/node"],
