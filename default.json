@@ -41,9 +41,9 @@
     "automerge": true
   },
   "lockFileMaintenance": {
+    "description": "Weekly. No automerge key on purpose: lockfile maintenance follows the top-level setting, so it automerges once CI is green, and a repo that sets automerge to false at its top level keeps it manual.",
     "enabled": true,
-    "schedule": ["before 4am on monday"],
-    "automerge": false
+    "schedule": ["before 4am on monday"]
   },
   "packageRules": [
     {

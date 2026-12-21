@@ -26,7 +26,7 @@ packages, manager settings) in the repo's own config.
 | Security fixes | PR opens immediately; automerges once the fix is 7 days old. Merge by hand to take it sooner. |
 | Automerge | Minor, patch and digest updates, once aged and green. Never majors. |
 | Runtimes | A Node major is one PR for the `mise.toml` pin and the `node` image. A Python minor is its own PR, not automerged. Other minor and patch updates join the non-major group. The `:aged` base images change version through their digest, so for those the pin and the digest must be put in one PR by hand. |
-| Lockfile maintenance | Weekly, not automerged. |
+| Lockfile maintenance | Weekly, automerged once CI is green. Transitive dependencies keep the 7-day age (see above). A repo that sets `automerge` to `false` at its top level keeps these PRs manual. |
 | Pinning | GitHub Actions and Docker images are pinned by digest. Actions carry their full version (`# v7.0.1`), so later updates have a release date and wait 7 days. The pin itself does not wait. |
 
 ## Changing the policy
