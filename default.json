@@ -86,6 +86,21 @@
       "automerge": false
     },
     {
+      "description": "A new Rust minor (1.100 to 1.101) gets one PR of its own for the rust-toolchain.toml pin and the rust image, because the shared workflow lint fails while their minors differ. Not automerged: a new minor brings new clippy lints. On its own it does not hold back the non-major group.",
+      "matchManagers": ["rust-toolchain", "custom.regex", "dockerfile"],
+      "matchDepNames": ["rust", "docker.io/library/rust"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "rust runtime",
+      "groupSlug": "rust-runtime",
+      "automerge": false
+    },
+    {
+      "description": "The rust image reaches Docker Hub some days after the Rust release, so with the same 7 days the rust-toolchain.toml pin ages first and its PR is raised without the image, failing the workflow lint. Hold the pin for 14 days; the image keeps its own 7, so both are ready together.",
+      "matchManagers": ["rust-toolchain", "custom.regex"],
+      "matchDepNames": ["rust"],
+      "minimumReleaseAge": "14 days"
+    },
+    {
       "description": "Pinning freezes the version already in use and brings in no new code. A pin has no release date, so without this the pin PR would wait forever.",
       "matchUpdateTypes": ["pin", "pinDigest"],
       "minimumReleaseAge": null
